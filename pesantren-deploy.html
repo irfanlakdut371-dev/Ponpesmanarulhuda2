@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Pesantren Darul Hikmah</title>
+<meta name="claude:search" content="Aplikasi web profil dan layanan pesantren: beranda, profil, program, pendaftaran santri baru (PSB) dengan pengiriman ke WhatsApp, warta, galeri, FAQ, kontak, mode gelap, serta panel admin untuk mengedit konten dan mengganti foto latar. Tampilan hijau zamrud, krem, dan emas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#0F3D2E;--g2:#14532D;--cr:#FAF8F3;--cr2:#F3EFE6;--w:#fff;--au:#C5A059;--tx:#1f2a24;--mu:#5b665f;--bd:#e4dfd2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--cr:#101a15;--cr2:#16231c;--w:#1b2b23;--tx:#ecefe9;--mu:#a5b1a9;--bd:#2c3f35}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px;height:auto}
+body{margin:0;background:var(--cr);color:var(--tx);font:16px/1.65 Georgia,'Times New Roman',serif}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.25;margin:0 0 .5em}
+.sans,button,input,select,textarea,nav{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:10px}
+nav b{font-family:Georgia,serif;font-size:1.05rem;color:var(--au)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#e8efe9;text-decoration:none;font-size:.9rem;padding:6px 10px;border-radius:8px}nav a:hover{background:#ffffff1f}
+#mb{display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px}
+@media(max-width:820px){#mb{display:block}nav .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--g);flex-direction:column;padding:10px 20px}nav .links.open{display:flex}}
+.hero{color:#fff;min-height:78vh;display:flex;align-items:center;background-size:cover}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem)}.hero p{max-width:560px;font-size:1.15rem;opacity:.95}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-size:.95rem;padding:11px 20px;border-radius:999px;background:var(--au);color:#1a2a20;font-weight:600;margin:4px 6px 4px 0}
+.btn.o{background:transparent;color:inherit;border:1px solid currentColor}.btn.g{background:var(--g2);color:#fff}.btn.d{background:#9b2c2c;color:#fff}.btn.s{padding:6px 12px;font-size:.82rem}
+section{padding:64px 0}section.alt{background:var(--cr2)}
+.kick{color:var(--au);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-family:system-ui,sans-serif}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--g2)}@media(prefers-color-scheme:dark){h2{color:var(--au)}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:22px;box-shadow:0 2px 10px #0000000a}
+.stat{text-align:center}.stat b{display:block;font-size:2.2rem;color:var(--g2);font-family:Georgia,serif}@media(prefers-color-scheme:dark){.stat b{color:var(--au)}}
+.muted{color:var(--mu);font-size:.92rem}.tag{display:inline-block;background:var(--cr2);color:var(--g2);border-radius:99px;padding:2px 10px;font-size:.75rem;font-family:system-ui,sans-serif}
+.thumb{height:140px;border-radius:12px;margin-bottom:12px;background:linear-gradient(135deg,var(--g),var(--g2)) center/cover;display:flex;align-items:center;justify-content:center;color:var(--au);font-size:2rem}
+.banner{background:var(--g) center/cover;color:#fff;padding:48px 0;text-align:center}.banner h2{color:#fff;margin:0}
+ul.l{padding-left:20px;margin:.4em 0}.sep{height:3px;width:56px;background:var(--au);margin:10px 0 24px;border-radius:3px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--w);color:var(--tx);font-size:.95rem;margin:4px 0 10px}
+label{font-size:.82rem;color:var(--mu);display:block}textarea{min-height:80px}
+footer{background:var(--g);color:#cfdcd3;text-align:center;padding:28px 20px;font-size:.9rem}
+#adm{position:fixed;inset:0;background:#000a;z-index:50;display:none;overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px 12px}
+#adm.on{display:block}.panel{background:var(--cr);max-width:820px;margin:auto;border-radius:16px;padding:18px;font-family:system-ui,sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--bd);background:var(--w);color:var(--tx);border-radius:99px;padding:6px 14px;cursor:pointer}.tabs button.on{background:var(--g2);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.prev{height:150px;border-radius:12px;background:var(--g) center/cover;margin:8px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 18px;border-radius:99px;z-index:60;display:none;font-family:system-ui,sans-serif}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-bottom:1px solid var(--bd);padding:6px;text-align:left}
+:root[data-theme=dark]{--cr:#101a15;--cr2:#16231c;--w:#1b2b23;--tx:#ecefe9;--mu:#a5b1a9;--bd:#2c3f35}:root[data-theme=dark] h2,:root[data-theme=dark] .stat b{color:var(--au)}:root[data-theme=light] h2,:root[data-theme=light] .stat b{color:var(--g2)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;z-index:15;box-shadow:0 4px 14px #0004}
+.rv{opacity:0;transform:translateY(14px);transition:.6s}.rv.in{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+details.card{margin-bottom:10px}summary{cursor:pointer;font-weight:600;font-family:system-ui,sans-serif}
+#md{position:fixed;inset:0;background:#000b;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}#md.on{display:flex}.mc{background:var(--cr);border-radius:16px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+</style></head><body>
+<nav><b id="nb"></b><button id="mb" aria-label="Menu">☰ Menu</button>
+<div class="links" id="lk"><a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#program">Program</a><a href="#psb">PSB</a><a href="#warta">Warta</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a><a href="#" id="th" title="Mode gelap/terang">🌓</a><a href="#" id="ab">Admin</a></div></nav>
+<main id="app"></main><footer id="ft"></footer>
+<div id="adm"><div class="panel" id="pn"></div></div><div id="toast"></div><div id="md"><div class="mc" id="mc"></div></div><a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script>
+var ENDPOINT='';/* ISI dengan URL Web App Google Apps Script (lihat panduan) agar pendaftar dan konten tersinkron online */
+var K='pesantren-v1';
+var DEF={pin:'1234',
+site:{name:'Pondok Pesantren Darul Hikmah',tagline:'Membentuk generasi berilmu, berakhlak, dan mandiri',since:'1998',address:'Jl. Raya Pesantren No. 12, Lembang, Kab. Bandung Barat, Jawa Barat',hours:'Senin–Sabtu, 08.00–15.00 WIB',map:'https://maps.google.com/?q=Lembang',
+history:'Pesantren Darul Hikmah dirintis pada 1998 oleh K.H. Abdul Karim di atas tanah wakaf seluas 2 hektare. Berawal dari majelis kecil dengan dua puluh santri, kini berkembang menjadi lembaga pendidikan terpadu yang memadukan tradisi keilmuan salaf dengan kurikulum modern.',
+vision:'Menjadi pusat pendidikan Islam yang melahirkan ulama intelektual, berakhlak mulia, dan bermanfaat bagi umat.',
+mission:['Menyelenggarakan pendidikan Al-Qur’an dan kajian kitab yang berkualitas','Mengintegrasikan ilmu agama dan ilmu umum','Menanamkan kemandirian dan jiwa kewirausahaan','Membangun lingkungan pesantren yang bersih, aman, dan berakhlak'],
+values:['Ikhlas','Adab','Disiplin','Kemandirian','Ukhuwah']},
+stats:[{n:'850+',l:'Santri Aktif'},{n:'48',l:'Pengajar & Pembina'},{n:'6',l:'Program Unggulan'},{n:'1998',l:'Tahun Berdiri'}],
+programs:[{name:'Tahfizhul Qur’an',level:'MTs & MA',desc:'Program hafalan 30 juz dengan metode talaqqi dan muraja’ah terjadwal.',sched:'Ba’da Subuh & Ba’da Maghrib'},
+{name:'Kajian Kitab Kuning',level:'Ula – Wustha – Ulya',desc:'Nahwu, sharaf, fikih, hadis, dan tafsir dengan sistem sorogan dan bandongan.',sched:'Ba’da Ashar & Ba’da Isya'},
+{name:'Pendidikan Formal',level:'MTs & MA',desc:'Madrasah berkurikulum nasional dengan penguatan sains, bahasa Arab, dan bahasa Inggris.',sched:'07.00–14.00 WIB'},
+{name:'Keterampilan & Kemandirian',level:'Semua jenjang',desc:'Pertanian, peternakan, desain grafis, dan kewirausahaan santri.',sched:'Sabtu pagi'}],
+staff:[{name:'K.H. Abdul Karim, Lc.',role:'Pengasuh',bio:'Pendiri dan pengasuh pesantren, alumni Al-Azhar Kairo.'},{name:'Ust. Hasan Mubarok, M.Pd.I',role:'Mudir Pesantren',bio:'Mengelola operasional dan kurikulum kepesantrenan.'},{name:'Ustzh. Fatimah, S.Pd.',role:'Kepala Madrasah',bio:'Mengoordinasikan pendidikan formal.'}],
+news:[{title:'Wisuda Tahfizh Angkatan XII',date:'2026-12-20',cat:'Agenda',kind:'agenda',sum:'Wisuda 32 santri penghafal Al-Qur’an di aula utama, terbuka bagi wali santri.',img:''},
+{title:'Santri Raih Juara Musabaqah Tingkat Provinsi',date:'2026-11-28',cat:'Prestasi',kind:'warta',sum:'Tim pesantren meraih juara kedua cabang Tilawah dan juara pertama Kaligrafi.',img:''},
+{title:'Pembukaan Gelombang II PSB 2027/2028',date:'2027-01-05',cat:'PSB',kind:'agenda',sum:'Pendaftaran gelombang kedua dibuka bagi calon santri MTs dan MA.',img:''}],
+gallery:[{cap:'Kegiatan mengaji bersama',img:''},{cap:'Upacara Hari Santri',img:''},{cap:'Panen kebun pesantren',img:''},{cap:'Lomba kebersihan asrama',img:''}],
+psb:{status:'Dibuka',wave:'Gelombang II — 5 Januari s.d. 28 Februari 2027',steps:['Mengisi formulir pendaftaran online','Mengirim berkas dan membayar biaya pendaftaran','Mengikuti tes baca Al-Qur’an dan wawancara','Pengumuman hasil seleksi','Daftar ulang dan masuk asrama'],reqs:['Fotokopi akta kelahiran & KK','Pas foto 3x4 (2 lembar)','Fotokopi ijazah/SKL terakhir','Surat keterangan sehat'],fees:['Biaya pendaftaran | Rp 300.000','Uang pangkal | Rp 2.500.000','Infak bulanan (asrama & makan) | Rp 1.200.000','Seragam & perlengkapan | Rp 850.000']},
+contacts:[{label:'Admin PSB',wa:'6281200000001'},{label:'Kesekretariatan',wa:'6281200000002'},{label:'Keuangan / Wali Santri',wa:'6281200000003'}],
+deadline:'2027-02-28',faq:[{q:'Apakah santri wajib tinggal di asrama?',a:'Ya, seluruh santri tinggal di asrama agar pembinaan akhlak dan hafalan berjalan optimal.'},{q:'Apakah tersedia beasiswa?',a:'Tersedia beasiswa untuk santri berprestasi dan yatim/dhuafa melalui seleksi khusus.'},{q:'Kapan wali boleh menjenguk?',a:'Penjengukan dibuka setiap Ahad pagi, kecuali masa ujian.'}],regs:[],bg:{src:'',dim:55,pos:'center',banner:true}};
+var S=load(),ed=null,tab='id',authed=false;
+function load(){try{var r=localStorage.getItem(K);if(r){var o=JSON.parse(r);if(!o.faq)o.faq=DEF.faq;if(!o.deadline)o.deadline=DEF.deadline;return o}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Penyimpanan penuh. Gunakan gambar lebih kecil.')}}
+function $(i){return document.getElementById(i)}
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2600)}
+function bgCss(){var d=S.bg.dim/100,o='linear-gradient(rgba(6,28,20,'+d+'),rgba(6,28,20,'+d+'))';
+ return S.bg.src?'background-image:'+o+',url("'+S.bg.src.replace(/"/g,'%22')+'");background-position:'+S.bg.pos:'background-image:'+o+',radial-gradient(circle at 20% 20%,#1f6b4a,transparent 55%),linear-gradient(135deg,#0F3D2E,#14532D);background-position:'+S.bg.pos}
+function dt(d){try{return new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}catch(x){return d}}
+function wa(n,t){return'https://wa.me/'+String(n).replace(/\D/g,'')+(t?'?text='+encodeURIComponent(t):'')}
+function im(i){return i?'background-image:url("'+String(i).replace(/"/g,'%22')+'")':''}
+function render(){var s=S.site,p=S.psb,h='';
+ $('nb').textContent=s.name;$('ft').innerHTML='© '+new Date().getFullYear()+' '+e(s.name)+' · '+e(s.address);
+ h+='<section id="beranda" class="hero" style="'+bgCss()+'"><div class="wrap"><span class="kick">Sejak '+e(s.since)+'</span><h1>'+e(s.name)+'</h1><p>'+e(s.tagline)+'</p><a class="btn" href="#psb">Info PSB / Pendaftaran</a><a class="btn o" href="#profil">Jelajahi Profil</a></div></section>';
+ h+='<section class="alt" style="padding:36px 0"><div class="wrap grid">'+S.stats.map(function(x){return'<div class="card stat"><b>'+e(x.n)+'</b><span class="muted">'+e(x.l)+'</span></div>'}).join('')+'</div></section>';
+ h+='<section id="profil"><div class="wrap"><span class="kick">Profil</span><h2>Tentang Pesantren</h2><div class="sep"></div><p>'+e(s.history)+'</p><div class="grid"><div class="card"><h3>Visi</h3><p>'+e(s.vision)+'</p></div><div class="card"><h3>Misi</h3><ul class="l">'+s.mission.map(function(m){return'<li>'+e(m)+'</li>'}).join('')+'</ul></div><div class="card"><h3>Nilai Utama</h3>'+s.values.map(function(v){return'<span class="tag">'+e(v)+'</span> '}).join('')+'</div></div>';
+ h+='<h3 style="margin-top:36px">Pengasuh & Pengurus</h3><div class="grid">'+S.staff.map(function(x){return'<div class="card"><h3 style="margin:0">'+e(x.name)+'</h3><span class="tag">'+e(x.role)+'</span><p class="muted">'+e(x.bio)+'</p></div>'}).join('')+'</div></div></section>';
+ h+='<section id="program" class="alt"><div class="wrap"><span class="kick">Pendidikan</span><h2>Program Pendidikan & Kepesantrenan</h2><div class="sep"></div><div class="grid">'+S.programs.map(function(x){return'<div class="card"><h3>'+e(x.name)+'</h3><span class="tag">'+e(x.level)+'</span><p>'+e(x.desc)+'</p><p class="muted sans">🕘 '+e(x.sched)+'</p></div>'}).join('')+'</div></div></section>';
+ h+='<div class="banner" style="'+(S.bg.banner?bgCss():'')+'"><div class="wrap"><span class="kick">Penerimaan Santri Baru</span><h2>Status: '+e(p.status)+'</h2><p>'+e(p.wave)+'</p><p class="sans" id="cd"></p></div></div>';
+ h+='<section id="psb"><div class="wrap"><div class="grid"><div class="card"><h3>Alur Pendaftaran</h3><ol class="l">'+p.steps.map(function(x){return'<li>'+e(x)+'</li>'}).join('')+'</ol><h3 style="margin-top:18px">Syarat Berkas</h3><ul class="l">'+p.reqs.map(function(x){return'<li>'+e(x)+'</li>'}).join('')+'</ul><h3 style="margin-top:18px">Rincian Biaya</h3>'+p.fees.map(function(x){var a=x.split('|');return'<div class="row sans" style="padding:6px 0"><span>'+e(a[0])+'</span><b>'+e(a[1]||'')+'</b></div>'}).join('')+'</div>'+
+ '<div class="card sans"><h3>Formulir Pendaftaran Online</h3><label>Nama lengkap calon santri</label><input id="f1"><label>Jenjang</label><select id="f2"><option>MTs</option><option>MA</option><option>Tahfizh</option><option>Kitab Kuning</option></select><label>Asal sekolah</label><input id="f3"><label>Nama orang tua/wali</label><input id="f4"><label>No. WhatsApp wali</label><input id="f5" inputmode="tel"><label>Alamat</label><textarea id="f6"></textarea><button class="btn g" id="fs">Kirim Pendaftaran</button><div id="fr"></div></div></div></div></section>';
+ var wr=S.news.filter(function(x){return x.kind!=='agenda'}),ag=S.news.filter(function(x){return x.kind==='agenda'});
+ function nc(x){return'<div class="card" data-n="'+S.news.indexOf(x)+'" style="cursor:pointer"><div class="thumb" style="'+im(x.img)+'">'+(x.img?'':'☪')+'</div><span class="tag">'+e(x.cat)+'</span> <span class="muted sans">'+e(dt(x.date))+'</span><h3 style="margin-top:6px">'+e(x.title)+'</h3><p class="muted">'+e(x.sum)+'</p></div>'}
+ h+='<section id="warta" class="alt"><div class="wrap"><span class="kick">Warta</span><h2>Warta, Agenda & Galeri</h2><div class="sep"></div><h3>Agenda</h3><div class="grid">'+ag.map(nc).join('')+'</div><h3 style="margin-top:28px">Warta Terbaru</h3><div class="grid">'+wr.map(nc).join('')+'</div><h3 style="margin-top:28px">Galeri</h3><div class="grid">'+S.gallery.map(function(g,i){return'<div class="card" data-g="'+i+'" style="padding:12px;cursor:pointer"><div class="thumb" style="height:170px;margin:0 0 8px;'+im(g.img)+'">'+(g.img?'':'🕌')+'</div><span class="muted">'+e(g.cap)+'</span></div>'}).join('')+'</div></div></section>';
+ h+='<section id="faq"><div class="wrap"><span class="kick">FAQ</span><h2>Pertanyaan Umum</h2><div class="sep"></div>'+(S.faq||[]).map(function(x){return'<details class="card"><summary>'+e(x.q)+'</summary><p class="muted">'+e(x.a)+'</p></details>'}).join('')+'</div></section>';
+ h+='<div class="banner" style="'+(S.bg.banner?bgCss():'')+'"><div class="wrap"><h2>Hubungi Kami</h2></div></div><section id="kontak"><div class="wrap grid"><div class="card"><h3>Alamat & Layanan</h3><p>'+e(s.address)+'</p><p class="muted sans">🕘 '+e(s.hours)+'</p><a class="btn g" href="'+e(s.map)+'" target="_blank" rel="noopener">Buka Peta</a></div><div class="card"><h3>WhatsApp per Layanan</h3>'+S.contacts.map(function(c){return'<a class="btn g" style="display:block;text-align:center;margin:6px 0" href="'+e(wa(c.wa))+'" target="_blank" rel="noopener">💬 '+e(c.label)+'</a>'}).join('')+'</div></div></section>';
+ $('app').innerHTML=h;
+ $('fs').onclick=submitReg;fx()}
+function submitReg(){var v=['f1','f2','f3','f4','f5','f6'].map(function(i){return $(i).value.trim()});
+ if(!v[0]||!v[3]||!v[4]){$('fr').innerHTML='<p style="color:#9b2c2c">Nama calon santri, nama wali, dan WhatsApp wajib diisi.</p>';return}
+ var no='PSB-'+Date.now().toString(36).slice(-5).toUpperCase();S.regs.push({no:no,st:'Diproses',t:new Date().toISOString(),nama:v[0],jenjang:v[1],asal:v[2],wali:v[3],wa:v[4],alamat:v[5]});save();
+ if(ENDPOINT)post({a:'reg',r:S.regs[S.regs.length-1]}).catch(function(){});var msg='Assalamu’alaikum, saya mendaftar PSB '+S.site.name+'.\nNo. Reg: '+no+'\nNama: '+v[0]+'\nJenjang: '+v[1]+'\nAsal sekolah: '+v[2]+'\nWali: '+v[3]+'\nWA: '+v[4]+'\nAlamat: '+v[5];
+ var c=S.contacts[0];$('fr').innerHTML='<p>Pendaftaran tersimpan. Nomor registrasi: <b>'+no+'</b>. Lanjutkan kirim ringkasan ke panitia:</p>'+(c?'<a class="btn g" target="_blank" rel="noopener" href="'+e(wa(c.wa,msg))+'">Kirim ke WhatsApp Panitia</a>':'');
+ ['f1','f3','f4','f5','f6'].forEach(function(i){$(i).value=''})}
+$('mb').onclick=function(){$('lk').classList.toggle('open')};$('lk').onclick=function(ev){if(ev.target.id!=='ab')$('lk').classList.remove('open')};
+try{var sv=localStorage.getItem('pt');if(sv)document.documentElement.dataset.theme=sv}catch(x){}
+$('th').onclick=function(ev){ev.preventDefault();var d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark';try{localStorage.setItem('pt',d.dataset.theme)}catch(x){}};
+$('ab').onclick=function(ev){ev.preventDefault();$('lk').classList.remove('open');openAdm()};
+
+/* ===== ADMIN ===== */
+var SCH={programs:['Program',[['name','Nama'],['level','Jenjang'],['desc','Deskripsi','t'],['sched','Jadwal/kegiatan']]],staff:['Pengurus',[['name','Nama'],['role','Jabatan'],['bio','Keterangan','t']]],news:['Warta/Agenda',[['title','Judul'],['date','Tanggal','date'],['cat','Kategori'],['kind','Jenis (warta/agenda)'],['sum','Ringkasan','t'],['img','Foto (URL atau upload)','i']]],gallery:['Galeri',[['cap','Keterangan'],['img','Foto (URL atau upload)','i']]],contacts:['Kontak WA',[['label','Nama layanan'],['wa','Nomor (format 62812…)']]],faq:['FAQ',[['q','Pertanyaan'],['a','Jawaban','t']]],stats:['Statistik',[['n','Angka'],['l','Label']]]};
+var CT='programs',confirmK=null;
+function openAdm(){$('adm').classList.add('on');admR()}
+function closeAdm(){$('adm').classList.remove('on');ed=null;render()}
+function inp(path,label,val,t){return'<label>'+label+'</label>'+(t?'<textarea data-p="'+path+'"'+(t==='a'?' data-a="1"':'')+'>'+e(t==='a'?val.join('\n'):val)+'</textarea>':'<input data-p="'+path+'" value="'+e(val)+'">')}
+function setP(p,v,arr){var a=p.split('.'),o=S;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=arr?v.split('\n').map(function(x){return x.trim()}).filter(Boolean):v;save()}
+function danger(k,label,fn){return'<button class="btn d s" data-d="'+k+'">'+(confirmK===k?'Klik lagi untuk yakin':label)+'</button>'}
+function admR(){var h='';
+ if(!authed){$('pn').innerHTML='<h3>Masuk Admin</h3><label>PIN akses</label><input id="pin" type="password" inputmode="numeric"><button class="btn g" id="lg">Masuk</button> <button class="btn o s" id="cl" style="color:var(--tx)">Tutup</button><p class="muted">PIN bawaan: 1234 (ubah di tab Cadangan).</p><p id="pe" style="color:#9b2c2c"></p>';
+  $('lg').onclick=function(){if($('pin').value===S.pin){authed=true;try{localStorage.setItem('adm','1')}catch(x){}admR()}else $('pe').textContent='PIN salah.'};$('cl').onclick=closeAdm;return}
+ var T=[['id','Identitas'],['data','Data'],['psb','PSB'],['bg','Background'],['bk','Cadangan']];
+ h+='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Panel Admin</h3><span><button class="btn o s" id="lo" style="color:var(--tx)">Keluar</button><button class="btn g s" id="cl">Selesai</button></span></div><div class="tabs" style="margin-top:12px">'+T.map(function(t){return'<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+ var s=S.site;
+ if(tab==='id'){h+=inp('site.name','Nama pesantren',s.name)+inp('site.tagline','Tagline',s.tagline)+inp('site.since','Tahun berdiri',s.since)+inp('site.address','Alamat',s.address,'t')+inp('site.hours','Jam pelayanan',s.hours)+inp('site.map','Tautan peta',s.map)+inp('site.history','Sejarah',s.history,'t')+inp('site.vision','Visi',s.vision,'t')+inp('site.mission','Misi (satu per baris)',s.mission,'a')+inp('site.values','Nilai utama (satu per baris)',s.values,'a')}
+ if(tab==='data'){h+='<div class="tabs">'+Object.keys(SCH).map(function(k){return'<button data-c="'+k+'" class="'+(CT===k?'on':'')+'">'+SCH[k][0]+'</button>'}).join('')+'</div>';
+  if(ed){var f=SCH[CT][1],it=ed.idx<0?{}:S[CT][ed.idx];h+='<h3>'+(ed.idx<0?'Tambah ':'Edit ')+SCH[CT][0]+'</h3>';
+   f.forEach(function(x){var v=it[x[0]]||'';h+='<label>'+x[1]+'</label>'+(x[2]==='t'?'<textarea data-f="'+x[0]+'">'+e(v)+'</textarea>':x[2]==='i'?'<input data-f="'+x[0]+'" value="'+(String(v).length>200?'':e(v))+'" placeholder="'+(String(v).length>200?'(gambar terunggah)':'https://…')+'"><input type="file" accept="image/*" data-up="'+x[0]+'">':'<input data-f="'+x[0]+'" value="'+e(v)+'"'+(x[2]==='date'?' type="date"':'')+'>')});
+   h+='<button class="btn g" id="sv">Simpan</button><button class="btn o s" id="cx" style="color:var(--tx)">Batal</button>'}
+  else{h+='<button class="btn g s" id="ad">+ Tambah</button>'+S[CT].map(function(x,i){return'<div class="row"><span>'+e(x.name||x.title||x.cap||x.label||x.q||x.n)+'</span><span><button class="btn s o" style="color:var(--tx)" data-e="'+i+'">Edit</button>'+danger('del'+i,'Hapus')+'</span></div>'}).join('')}}
+ if(tab==='psb'){var p=S.psb;h+=inp('psb.status','Status pendaftaran',p.status)+inp('deadline','Batas akhir pendaftaran (YYYY-MM-DD)',S.deadline)+inp('psb.wave','Gelombang & jadwal',p.wave)+inp('psb.steps','Alur (satu per baris)',p.steps,'a')+inp('psb.reqs','Syarat berkas (satu per baris)',p.reqs,'a')+inp('psb.fees','Biaya (format: Nama | Nominal)',p.fees,'a')+'<h3 style="margin-top:20px">Pendaftar masuk ('+S.regs.length+')</h3><div class="tw"><table><tr><th>No</th><th>Nama</th><th>Wali</th><th>Status</th><th></th></tr>'+S.regs.map(function(r,i){return'<tr><td>'+e(r.no||'-')+'</td><td>'+e(r.nama)+' ('+e(r.jenjang)+')</td><td>'+e(r.wali)+'</td><td><select data-rs="'+i+'" style="width:auto;margin:0">'+['Diproses','Lulus','Cadangan','Tidak lulus'].map(function(s){return'<option'+((r.st||'Diproses')===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td><a class="btn s g" target="_blank" rel="noopener" href="'+e(wa(r.wa,'Assalamu’alaikum Bapak/Ibu '+r.wali+', status pendaftaran PSB '+r.nama+' ('+(r.no||'')+') di '+S.site.name+': '+(r.st||'Diproses')+'.'))+'">Kabari WA</a></td></tr>'}).join('')+'</table></div><button class="btn g s" id="xr">Salin data pendaftar (CSV)</button>'+danger('clr','Bersihkan pendaftar')}
+ if(tab==='bg'){var b=S.bg;h+='<div class="prev" style="'+bgCss()+'"></div><label>Upload gambar (JPG/PNG/WebP, otomatis dikecilkan agar ringan)</label><input type="file" accept="image/jpeg,image/png,image/webp" id="bu"><label>Atau URL gambar langsung</label><input id="bs" value="'+(b.src.length>200?'':e(b.src))+'" placeholder="https://…"><label>Gelapnya overlay: <b id="bdv">'+b.dim+'</b>%</label><input type="range" min="0" max="80" id="bd" value="'+b.dim+'"><label>Posisi gambar</label><select id="bp">'+['center','top','bottom'].map(function(x){return'<option'+(b.pos===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select><label><input type="checkbox" id="bb" style="width:auto"'+(b.banner?' checked':'')+'> Terapkan juga ke banner PSB & Kontak</label><button class="btn d s" id="br">Kembalikan ke Background Bawaan</button>'}
+ if(tab==='bk'){h+='<button class="btn g s" id="ex">Ekspor JSON (tampilkan)</button><textarea id="jt" style="min-height:140px" placeholder="JSON cadangan tampil di sini. Tempel JSON di sini untuk impor."></textarea><button class="btn g s" id="cp">Salin</button><button class="btn s" id="im">Impor / Restore dari kotak di atas</button><label>Atau pilih file .json</label><input type="file" accept=".json,application/json" id="jf">'+(ENDPOINT?'<h3 style="margin-top:18px">Sinkron Online</h3><button class="btn g s" id="pb">Terbitkan konten ke online</button><button class="btn g s" id="pl">Tarik pendaftar online</button><button class="btn o s" id="pc" style="color:var(--tx)">Ambil konten online</button>':'<p class="muted">Sinkron online belum aktif: isi ENDPOINT di bagian atas script file ini.</p>')+danger('rst','Reset ke Data Awal')+inp('pin','PIN admin',S.pin)}
+ $('pn').innerHTML=h;wire()}
+function wire(){var P=$('pn');
+ P.onclick=function(ev){var t=ev.target,d;
+  if(t.id==='cl')return closeAdm();if(t.id==='lo'){authed=false;return admR()}
+  if(d=t.dataset.t){tab=d;ed=null;confirmK=null;return admR()}if(d=t.dataset.c){CT=d;ed=null;return admR()}
+  if(t.id==='ad'){ed={idx:-1};return admR()}if(t.dataset.e!==undefined){ed={idx:+t.dataset.e};return admR()}if(t.id==='cx'){ed=null;return admR()}
+  if(t.id==='sv'){var o=ed.idx<0?{}:S[CT][ed.idx];P.querySelectorAll('[data-f]').forEach(function(i){o[i.dataset.f]=i.value});
+   P.querySelectorAll('[data-up]').forEach(function(i){if(i.dataset.val)o[i.dataset.up]=i.dataset.val});
+   if(ed.idx<0)S[CT].push(o);save();ed=null;toast('Tersimpan');return admR()}
+  if(d=t.dataset.d){if(confirmK!==d){confirmK=d;return admR()}confirmK=null;
+   if(d.indexOf('del')===0)S[CT].splice(+d.slice(3),1);
+   if(d==='clr')S.regs=[];if(d==='rst'){S=JSON.parse(JSON.stringify(DEF));authed=false}
+   save();toast('Selesai');if(!authed)render();return admR()}
+  if(t.id==='xr'){var c='Waktu,Nama,Jenjang,Asal,Wali,WA,Alamat\n'+S.regs.map(function(r){return[r.t,r.nama,r.jenjang,r.asal,r.wali,r.wa,r.alamat].map(function(x){return'"'+String(x||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');return cpy(c)}
+  if(t.id==='pb'){var c=JSON.parse(JSON.stringify(S));delete c.pin;delete c.regs;post({a:'content',k:S.pin,c:c}).then(function(){toast('Terkirim ke server. Cek di perangkat lain.')},function(){toast('Gagal mengirim')});return}
+  if(t.id==='pl'){fetch(ENDPOINT+'?a=regs&k='+encodeURIComponent(S.pin)).then(function(r){return r.json()}).then(function(a){var n=0;a.forEach(function(r){if(!S.regs.some(function(x){return x.no===r.no})){S.regs.push(r);n++}});save();toast(n+' pendaftar baru');admR()}).catch(function(){toast('Gagal menarik data. Periksa ENDPOINT dan kunci.')});return}
+  if(t.id==='pc'){pull(true);return}
+  if(t.id==='br'){S.bg={src:'',dim:55,pos:'center',banner:true};save();return admR()}
+  if(t.id==='ex'){$('jt').value=JSON.stringify(S,null,1);$('jt').select()}
+  if(t.id==='cp')cpy($('jt').value);
+  if(t.id==='im')doImp($('jt').value)};
+ P.onchange=function(ev){var t=ev.target;
+  if(t.dataset.rs){S.regs[+t.dataset.rs].st=t.value;save();return admR()}
+  if(t.dataset.p){setP(t.dataset.p,t.value,t.dataset.a);return}
+  if(t.dataset.up&&t.files[0])return shrink(t.files[0],function(u){t.dataset.val=u;toast('Gambar siap, klik Simpan')});
+  if(t.id==='bu'&&t.files[0])return shrink(t.files[0],function(u){S.bg.src=u;save();admR()});
+  if(t.id==='bs'){S.bg.src=t.value.trim();save();admR()}
+  if(t.id==='bp'){S.bg.pos=t.value;save();admR()}if(t.id==='bb'){S.bg.banner=t.checked;save()}
+  if(t.id==='jf'&&t.files[0]){var r=new FileReader();r.onload=function(){doImp(r.result)};r.readAsText(t.files[0])}};
+ P.oninput=function(ev){if(ev.target.id==='bd'){S.bg.dim=+ev.target.value;$('bdv').textContent=S.bg.dim;P.querySelector('.prev').setAttribute('style',bgCss());save()}}}
+function mo(h){$('mc').innerHTML='<button class="btn s o" id="mx" style="float:right;color:var(--tx)">✕</button>'+h;$('md').classList.add('on');$('mx').onclick=function(){$('md').classList.remove('on')}}
+function openN(i){var x=S.news[i];mo('<div class="thumb" style="height:220px;'+im(x.img)+'">'+(x.img?'':'☪')+'</div><span class="tag">'+e(x.cat)+'</span> <span class="muted sans">'+e(dt(x.date))+'</span><h3 style="margin-top:8px">'+e(x.title)+'</h3><p>'+e(x.sum)+'</p>'+(S.contacts[0]?'<a class="btn g s" target="_blank" rel="noopener" href="'+e(wa(S.contacts[0].wa,'Saya ingin bertanya tentang: '+x.title))+'">Tanya via WhatsApp</a>':''))}
+function openG(i){var g=S.gallery[i];mo('<div class="thumb" style="height:min(60vh,420px);background-size:contain;background-repeat:no-repeat;'+im(g.img)+'">'+(g.img?'':'🕌')+'</div><p class="muted" style="text-align:center">'+e(g.cap)+'</p>')}
+function fx(){var c=$('cd'),n=Math.ceil((new Date(S.deadline+'T23:59:59')-Date.now())/864e5);if(c)c.textContent=isNaN(n)?'':n>0?'⏳ Pendaftaran ditutup '+n+' hari lagi':'Pendaftaran gelombang ini telah ditutup';
+ var f=S.contacts[0];if(f)$('fab').href=wa(f.wa,'Assalamu’alaikum, saya ingin bertanya tentang pesantren.');
+ $('md').onclick=function(ev){if(ev.target.id==='md')$('md').classList.remove('on')};
+ document.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){openN(+x.dataset.n)}});document.querySelectorAll('[data-g]').forEach(function(x){x.onclick=function(){openG(+x.dataset.g)}});
+ var cs=document.querySelectorAll('#app .card');if(window.IntersectionObserver){var io=new IntersectionObserver(function(a){a.forEach(function(z){if(z.isIntersecting){z.target.classList.add('in');io.unobserve(z.target)}})},{threshold:.08});cs.forEach(function(z){z.classList.add('rv');io.observe(z)})}}
+function post(o){return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}
+function pull(f){fetch(ENDPOINT+'?a=content').then(function(r){return r.json()}).then(function(c){if(!c||!c.site)return;S=Object.assign({},DEF,c,{pin:S.pin,regs:S.regs});if(f){save();admR()}render()}).catch(function(){})}
+var isA=0;try{isA=localStorage.getItem('adm')}catch(x){}
+if(ENDPOINT&&!isA)pull(false);
+function cpy(t){try{navigator.clipboard.writeText(t).then(function(){toast('Tersalin')},function(){toast('Gagal menyalin; salin manual')})}catch(x){toast('Gagal menyalin')}}
+function doImp(j){try{var o=JSON.parse(j);if(!o.site||!o.psb)throw 0;S=o;save();render();toast('Impor berhasil');admR()}catch(x){toast('JSON tidak valid')}}
+function shrink(f,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var m=1400,k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',.78);if(u.length>1500000)toast('Gambar besar; pertimbangkan yang lebih kecil');cb(u)};i.src=r.result};r.readAsDataURL(f)}
+render();
+</script></body></html>
